@@ -1,0 +1,25 @@
+import { PATTERNS } from './patterns';
+
+export const PROBLEMS = [
+  { label:"I need exactly one instance of a class",                    patterns:["singleton"] },
+  { label:"I need to create objects without knowing their type",        patterns:["factory-method","abstract-factory","builder"] },
+  { label:"I need to create families of related objects consistently",  patterns:["abstract-factory"] },
+  { label:"I need to construct a complex object step-by-step",          patterns:["builder"] },
+  { label:"I need to clone expensive objects cheaply",                  patterns:["prototype"] },
+  { label:"I need to make incompatible interfaces work together",       patterns:["adapter"] },
+  { label:"I need to add behavior to objects without subclassing",      patterns:["decorator","proxy"] },
+  { label:"I need to represent tree / part-whole hierarchies",          patterns:["composite"] },
+  { label:"I need to simplify a complex subsystem",                     patterns:["facade"] },
+  { label:"I need to control or gate access to an object",              patterns:["proxy"] },
+  { label:"I need to swap algorithms at runtime",                       patterns:["strategy","template-method"] },
+  { label:"I need a fixed algorithm skeleton with variable steps",      patterns:["template-method"] },
+  { label:"I need to notify many objects when something changes",       patterns:["observer","mediator"] },
+  { label:"I need to reduce coupling between many communicating objects",patterns:["mediator"] },
+  { label:"I need to pass a request through a handler pipeline",        patterns:["cor","decorator"] },
+  { label:"I need undo/redo or request queuing",                        patterns:["command"] },
+  { label:"I need an object to change behavior based on state",         patterns:["state","strategy"] },
+  { label:"I need to separate reads from writes for scalability",       patterns:["cqrs","repository"] },
+  { label:"I need a full audit trail of all changes",                   patterns:["event-sourcing","command"] },
+  { label:"I need to decouple domain from data access",                 patterns:["repository"] },
+  { label:"I need to separate UI from business logic",                  patterns:["mvc"] },
+];
