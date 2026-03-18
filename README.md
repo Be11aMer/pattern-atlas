@@ -21,7 +21,7 @@ An interactive reference tool for software engineers to explore, compare, and un
 
 <p align="center">
   <img src="./docs/screenshots/ai-response.png" alt="AI Response" width="800"/>
-  <br/><em>Detailed AI-generated explanations</em>
+  <br/><em>AI-generated explanations</em>
 </p>
 
 <p align="center">

@@ -17,7 +17,7 @@ export function SetupScreen({ onDone }) {
     if (!key.trim()) { setKeyErr("Enter an API key"); return; }
     setKeyBusy(true); setKeyErr("");
     try {
-      const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json","x-api-key":key.trim(),"anthropic-version":"2023-06-01"},body:JSON.stringify({model:"claude-haiku-4-5-20251001",max_tokens:10,messages:[{role:"user",content:"Hi"}]})});
+      const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json","x-api-key":key.trim(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-haiku-4-5-20251001",max_tokens:10,messages:[{role:"user",content:"Hi"}]})});
       if (!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e?.error?.message??`Error ${res.status}`);}
       setProvider({type:"claude",apiKey:key.trim()});
       onDone();
