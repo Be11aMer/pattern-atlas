@@ -2,6 +2,33 @@
 
 An interactive reference tool for software engineers to explore, compare, and understand design patterns. Featuring UML diagrams, implementation sketches, tradeoff analysis, and an AI assistant powered by Claude (BYOK) or local models via Ollama.
 
+## Screenshots
+
+<p align="center">
+  <img src="./docs/screenshots/main-view.png" alt="Main View" width="800"/>
+  <br/><em>Main pattern browser and documentation view</em>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/comparison.png" alt="Side-by-Side Comparison" width="800"/>
+  <br/><em>Compare two design patterns side-by-side</em>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/ask-ai.png" alt="Ask AI" width="800"/>
+  <br/><em>Contextual AI assistant for pattern-specific questions</em>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/ai-response.png" alt="AI Response" width="800"/>
+  <br/><em>Detailed AI-generated explanations</em>
+</p>
+
+<p align="center">
+  <img src="./docs/screenshots/setup-local-ai.png" alt="Setup Local AI" width="800"/>
+  <br/><em>Setup completely local and private AI via Ollama</em>
+</p>
+
 ## Features
 
 - **21 Fully Documented Patterns:** Covers essential Creational, Structural, Behavioral, and Architectural patterns.
