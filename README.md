@@ -90,13 +90,51 @@ For developers looking to extend the features, add new patterns, or understand t
 
 ## Deployment
 
-The application compiles to a set of static files and is optimized to run effortlessly on static hosting services like Render, Netlify, or Vercel.
+The application compiles to a set of static files and runs on any static host — Render, Netlify, Vercel, or Cloudflare.
 
 ```bash
 npm run build
 ```
 
 Then configure your deployment platform to serve the `dist/` directory.
+
+### Cloudflare Workers
+
+The repository ships a `wrangler.jsonc` that deploys the built app as a Worker
+with static assets, rather than as a static-only bucket. The build output is
+served straight from Cloudflare's edge, and `not_found_handling` is set to
+`single-page-application`, so any path that doesn't match a file returns
+`index.html` — no `_redirects` file and no redirect loops.
+
+```bash
+npm run cf:preview   # build, then serve the Worker locally on 127.0.0.1:8787
+npm run cf:deploy    # build, then deploy to Cloudflare
+```
+
+`cf:deploy` requires a one-time `npx wrangler login` (or a `CLOUDFLARE_API_TOKEN`
+in CI). Node 20.19+ / 22.12+ is required by Vite 8; `.node-version` pins the
+build to Node 22 so hosted builds don't fall back to an older default.
+
+Because this is a Worker and not a static bucket, server-side behaviour can be
+added later without changing hosts — add a `main` entry to `wrangler.jsonc` and
+the Worker handles any request that doesn't match a static asset.
+
+### A note on Ollama in a hosted deployment
+
+The Ollama provider talks to `http://localhost:11434` from the browser. That
+works when the app is served over `http://localhost:5173` in development, but
+once the app is served over HTTPS the request crosses from a secure origin to a
+plaintext local one:
+
+- Chrome and Edge treat `localhost` as trustworthy, but local network access
+  checks may prompt or block the request.
+- Safari blocks it outright.
+- `OLLAMA_ORIGINS` must list the deployed origin (e.g.
+  `https://pattern-atlas.<subdomain>.workers.dev`), not `http://localhost:5173`.
+
+This is a browser security boundary, not a Cloudflare limitation — it applies to
+any HTTPS host. The Claude (BYOK) provider is unaffected: the Anthropic API
+serves CORS for direct browser calls, so no proxy is needed.
 
 ## License
 
