@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pattern-atlas",
+  "compatibility_date": "2026-07-27",
+  // Static asset hosting with SPA fallback.
+  // "single-page-application" serves index.html for any route that doesn't
+  // match a static file — no _redirects file needed, no infinite loops.
+  //
+  // There is no "main" entry, so this deploys as an assets-only Worker.
+  // To add server-side behaviour later (an API route, a credential-free
+  // proxy for a provider that doesn't support browser CORS), add a
+  // "main": "./src/worker/index.js" here — assets are served first and
+  // the Worker handles whatever doesn't match a file.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
